@@ -1,0 +1,4606 @@
+{
+  "generated_at": "2026-05-25T20:36:47",
+  "api_base_url": "http://127.0.0.1:8000",
+  "username": "analyst",
+  "repeats": 10,
+  "questions": [
+    "上周每个渠道新增用户数是多少？",
+    "上周每个渠道付费转化率是多少？",
+    "本月GMV最高的商品类别是什么？",
+    "最贵的产品是什么？"
+  ],
+  "modes": {
+    "auto": [
+      {
+        "task_id": "task_926b67e83c89",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_new_users_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_new_users",
+          "metrics": [
+            "new_users"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY new_users DESC",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "暂无结果：上周各渠道新增用户数据为空，可能因系统尚未采集、数据延迟或该时间段内无新用户注册。建议核查数据接入状态或确认业务端是否发生注册异常。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 289,
+          "execution_time_ms": 18016
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 1
+      },
+      {
+        "task_id": "task_694c31ea1a74",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_new_users_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_new_users",
+          "metrics": [
+            "new_users"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY new_users DESC",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "暂无结果：上周各渠道新增用户数据为空，可能因系统尚未采集、数据延迟或该时间段内无新用户注册。建议核查数据接入状态或确认业务端是否发生异常。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 288,
+          "execution_time_ms": 1242
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 2
+      },
+      {
+        "task_id": "task_13d40adf477d",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_new_users_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_new_users",
+          "metrics": [
+            "new_users"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY new_users DESC",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "暂无结果：上周各渠道新增用户数据为空，可能因系统尚未采集到相关记录，或用户注册日志存在延迟/缺失。建议检查数据接入链路及上游埋点配置，并确认时间范围是否准确（如时区、日期格式）。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 302,
+          "execution_time_ms": 2335
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 3
+      },
+      {
+        "task_id": "task_5e3ff40173d3",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_new_users_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_new_users",
+          "metrics": [
+            "new_users"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY new_users DESC",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "暂无结果：上周各渠道新增用户数据为空，可能因系统尚未采集、数据延迟或该时间段内无新用户注册。建议核查数据接入状态或确认业务端是否发生注册异常。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 289,
+          "execution_time_ms": 1851
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 4
+      },
+      {
+        "task_id": "task_fb8ac6ea63cf",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_new_users_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_new_users",
+          "metrics": [
+            "new_users"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY new_users DESC",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "暂无结果：上周各渠道新增用户数据为空，可能因系统尚未采集、数据延迟或该时间段内无新用户注册。建议检查数据接入状态或确认时间范围是否准确。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 287,
+          "execution_time_ms": 1256
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 5
+      },
+      {
+        "task_id": "task_e35122ec087e",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_new_users_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_new_users",
+          "metrics": [
+            "new_users"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY new_users DESC",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "暂无结果：上周各渠道新增用户数据为空，可能因系统尚未采集、数据延迟或该时间段内无新用户注册。建议核查数据接入状态或确认业务端是否发生注册异常。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 289,
+          "execution_time_ms": 1686
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 6
+      },
+      {
+        "task_id": "task_fb5b708d00fb",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_new_users_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_new_users",
+          "metrics": [
+            "new_users"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY new_users DESC",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "暂无结果：上周各渠道新增用户数据为空，可能因系统尚未采集、数据延迟或该时间段内无新用户注册。建议核查数据接入状态或确认业务端是否发生注册异常。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 289,
+          "execution_time_ms": 1343
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 7
+      },
+      {
+        "task_id": "task_a6d7179cc5c3",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_new_users_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_new_users",
+          "metrics": [
+            "new_users"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY new_users DESC",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "暂无结果：上周各渠道新增用户数据为空，可能因系统尚未采集、数据延迟或该时间段内无新用户注册。建议核查数据接入状态或确认业务端是否发生注册异常。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 289,
+          "execution_time_ms": 1348
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 8
+      },
+      {
+        "task_id": "task_123eaa4f7823",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_new_users_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_new_users",
+          "metrics": [
+            "new_users"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY new_users DESC",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "暂无结果：上周各渠道新增用户数据为空，可能因系统尚未采集、数据延迟或该时间段内无新用户注册。建议核查数据接入状态或确认业务端是否发生注册异常。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 289,
+          "execution_time_ms": 1382
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 9
+      },
+      {
+        "task_id": "task_6c3e24cb56f1",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_new_users_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_new_users",
+          "metrics": [
+            "new_users"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY new_users DESC",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "暂无结果：上周各渠道新增用户数据为空，可能因系统尚未采集、数据延迟或该时间段内无新用户注册。建议核查数据接入状态或确认业务端是否发生注册异常。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 289,
+          "execution_time_ms": 1301
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 10
+      },
+      {
+        "task_id": "task_5954cd04520c",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-BE8E978C."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_conversion_analysis_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_conversion_analysis",
+          "metrics": [
+            "new_users",
+            "paid_users",
+            "conversion_rate"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users, SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) AS paid_users, ROUND(SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(u.id), 0), 4) AS conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY conversion_rate DESC LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 0,
+          "tool_calls": 6,
+          "estimated_tokens": 0,
+          "execution_time_ms": 95
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-BE8E978C",
+        "template_mode": "auto",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 1
+      },
+      {
+        "task_id": "task_a5d51cce9c5b",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-A1796F06."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_conversion_analysis_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_conversion_analysis",
+          "metrics": [
+            "new_users",
+            "paid_users",
+            "conversion_rate"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users, SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) AS paid_users, ROUND(SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(u.id), 0), 4) AS conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY conversion_rate DESC LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 0,
+          "tool_calls": 6,
+          "estimated_tokens": 0,
+          "execution_time_ms": 70
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-A1796F06",
+        "template_mode": "auto",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 2
+      },
+      {
+        "task_id": "task_ad5478775b71",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-9D58A06C."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_conversion_analysis_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_conversion_analysis",
+          "metrics": [
+            "new_users",
+            "paid_users",
+            "conversion_rate"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users, SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) AS paid_users, ROUND(SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(u.id), 0), 4) AS conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY conversion_rate DESC LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 0,
+          "tool_calls": 6,
+          "estimated_tokens": 0,
+          "execution_time_ms": 76
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-9D58A06C",
+        "template_mode": "auto",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 3
+      },
+      {
+        "task_id": "task_70baa43070c4",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-68E1CE79."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_conversion_analysis_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_conversion_analysis",
+          "metrics": [
+            "new_users",
+            "paid_users",
+            "conversion_rate"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users, SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) AS paid_users, ROUND(SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(u.id), 0), 4) AS conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY conversion_rate DESC LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 0,
+          "tool_calls": 6,
+          "estimated_tokens": 0,
+          "execution_time_ms": 125
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-68E1CE79",
+        "template_mode": "auto",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 4
+      },
+      {
+        "task_id": "task_1a81490345d9",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-A4BAE632."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_conversion_analysis_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_conversion_analysis",
+          "metrics": [
+            "new_users",
+            "paid_users",
+            "conversion_rate"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users, SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) AS paid_users, ROUND(SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(u.id), 0), 4) AS conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY conversion_rate DESC LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 0,
+          "tool_calls": 6,
+          "estimated_tokens": 0,
+          "execution_time_ms": 74
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-A4BAE632",
+        "template_mode": "auto",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 5
+      },
+      {
+        "task_id": "task_35edcdc427c1",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-7732FE12."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_conversion_analysis_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_conversion_analysis",
+          "metrics": [
+            "new_users",
+            "paid_users",
+            "conversion_rate"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users, SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) AS paid_users, ROUND(SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(u.id), 0), 4) AS conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY conversion_rate DESC LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 0,
+          "tool_calls": 6,
+          "estimated_tokens": 0,
+          "execution_time_ms": 82
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-7732FE12",
+        "template_mode": "auto",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 6
+      },
+      {
+        "task_id": "task_cabb6a1422f2",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-1245892C."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_conversion_analysis_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_conversion_analysis",
+          "metrics": [
+            "new_users",
+            "paid_users",
+            "conversion_rate"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users, SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) AS paid_users, ROUND(SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(u.id), 0), 4) AS conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY conversion_rate DESC LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 0,
+          "tool_calls": 6,
+          "estimated_tokens": 0,
+          "execution_time_ms": 138
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-1245892C",
+        "template_mode": "auto",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 7
+      },
+      {
+        "task_id": "task_15e4939ac25d",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-C1C821C5."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_conversion_analysis_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_conversion_analysis",
+          "metrics": [
+            "new_users",
+            "paid_users",
+            "conversion_rate"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users, SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) AS paid_users, ROUND(SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(u.id), 0), 4) AS conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY conversion_rate DESC LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 0,
+          "tool_calls": 6,
+          "estimated_tokens": 0,
+          "execution_time_ms": 121
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-C1C821C5",
+        "template_mode": "auto",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 8
+      },
+      {
+        "task_id": "task_c6ea285e34d1",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-C4B47CC1."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_conversion_analysis_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_conversion_analysis",
+          "metrics": [
+            "new_users",
+            "paid_users",
+            "conversion_rate"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users, SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) AS paid_users, ROUND(SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(u.id), 0), 4) AS conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY conversion_rate DESC LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 0,
+          "tool_calls": 6,
+          "estimated_tokens": 0,
+          "execution_time_ms": 114
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-C4B47CC1",
+        "template_mode": "auto",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 9
+      },
+      {
+        "task_id": "task_53014125d959",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-7FD4200D."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for channel_conversion_analysis_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "channel_conversion_analysis",
+          "metrics": [
+            "new_users",
+            "paid_users",
+            "conversion_rate"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_users, SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) AS paid_users, ROUND(SUM(CASE WHEN u.is_paid = 1 THEN 1 ELSE 0 END) / NULLIF(COUNT(u.id), 0), 4) AS conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE YEARWEEK(u.created_at, 1) = YEARWEEK(CURDATE(), 1) - 1 GROUP BY c.channel_name ORDER BY conversion_rate DESC LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 0,
+          "tool_calls": 6,
+          "estimated_tokens": 0,
+          "execution_time_ms": 56
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-7FD4200D",
+        "template_mode": "auto",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 10
+      },
+      {
+        "task_id": "task_1224d7b69e4e",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for monthly_top_gmv_category_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "monthly_top_gmv_category",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "orders",
+            "products"
+          ],
+          "time_range": "this_month",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT p.category_name, SUM(o.amount) AS gmv FROM orders o JOIN products p ON o.product_id = p.id WHERE YEAR(o.paid_at) = YEAR(CURDATE()) AND MONTH(o.paid_at) = MONTH(CURDATE()) GROUP BY p.category_name ORDER BY gmv DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "category_name": "Consulting Service",
+            "gmv": "35994.00"
+          }
+        ],
+        "report": "本月GMV最高的商品类别是“Consulting Service”（咨询服务），贡献GMV达35,994.00元，显著领先其他类别，反映出当前客户对专业服务类产品的高需求和强付费意愿。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 355,
+          "execution_time_ms": 1784
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 1
+      },
+      {
+        "task_id": "task_2e7d2c5498a3",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for monthly_top_gmv_category_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "monthly_top_gmv_category",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "orders",
+            "products"
+          ],
+          "time_range": "this_month",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT p.category_name, SUM(o.amount) AS gmv FROM orders o JOIN products p ON o.product_id = p.id WHERE YEAR(o.paid_at) = YEAR(CURDATE()) AND MONTH(o.paid_at) = MONTH(CURDATE()) GROUP BY p.category_name ORDER BY gmv DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "category_name": "Consulting Service",
+            "gmv": "35994.00"
+          }
+        ],
+        "report": "本月GMV最高的商品类别是“Consulting Service”（咨询服务），贡献GMV达35,994.00元，显著领先其他类别，反映出当前咨询服务在销售端具有较强的市场表现和客户付费意愿。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 355,
+          "execution_time_ms": 1632
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 2
+      },
+      {
+        "task_id": "task_20daad437bf8",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for monthly_top_gmv_category_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "monthly_top_gmv_category",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "orders",
+            "products"
+          ],
+          "time_range": "this_month",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT p.category_name, SUM(o.amount) AS gmv FROM orders o JOIN products p ON o.product_id = p.id WHERE YEAR(o.paid_at) = YEAR(CURDATE()) AND MONTH(o.paid_at) = MONTH(CURDATE()) GROUP BY p.category_name ORDER BY gmv DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "category_name": "Consulting Service",
+            "gmv": "35994.00"
+          }
+        ],
+        "report": "本月GMV最高的商品类别是“Consulting Service”（咨询服务），贡献GMV达35,994.00元，显著领先其他类别，反映出当前客户对专业服务类产品的高需求和强付费意愿，建议持续加强该品类的营销投入与服务能力保障。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 367,
+          "execution_time_ms": 1818
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 3
+      },
+      {
+        "task_id": "task_36753d5fc85d",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for monthly_top_gmv_category_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "monthly_top_gmv_category",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "orders",
+            "products"
+          ],
+          "time_range": "this_month",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT p.category_name, SUM(o.amount) AS gmv FROM orders o JOIN products p ON o.product_id = p.id WHERE YEAR(o.paid_at) = YEAR(CURDATE()) AND MONTH(o.paid_at) = MONTH(CURDATE()) GROUP BY p.category_name ORDER BY gmv DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "category_name": "Consulting Service",
+            "gmv": "35994.00"
+          }
+        ],
+        "report": "本月GMV最高的商品类别是“Consulting Service”（咨询服务），贡献GMV达35,994.00元，显著领先其他类别，反映出当前咨询服务在销售端具有强劲需求和较高的客户付费意愿。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 355,
+          "execution_time_ms": 1551
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 4
+      },
+      {
+        "task_id": "task_a3cb91e776b8",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for monthly_top_gmv_category_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "monthly_top_gmv_category",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "orders",
+            "products"
+          ],
+          "time_range": "this_month",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT p.category_name, SUM(o.amount) AS gmv FROM orders o JOIN products p ON o.product_id = p.id WHERE YEAR(o.paid_at) = YEAR(CURDATE()) AND MONTH(o.paid_at) = MONTH(CURDATE()) GROUP BY p.category_name ORDER BY gmv DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "category_name": "Consulting Service",
+            "gmv": "35994.00"
+          }
+        ],
+        "report": "本月GMV最高的商品类别是“Consulting Service”（咨询服务），贡献GMV达35,994.00元，显著领先其他类别，反映出当前客户对专业服务类产品的高需求和强付费意愿，建议持续加强该品类的营销投入与服务能力保障。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 367,
+          "execution_time_ms": 1775
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 5
+      },
+      {
+        "task_id": "task_fffdf3418cb3",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for monthly_top_gmv_category_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "monthly_top_gmv_category",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "orders",
+            "products"
+          ],
+          "time_range": "this_month",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT p.category_name, SUM(o.amount) AS gmv FROM orders o JOIN products p ON o.product_id = p.id WHERE YEAR(o.paid_at) = YEAR(CURDATE()) AND MONTH(o.paid_at) = MONTH(CURDATE()) GROUP BY p.category_name ORDER BY gmv DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "category_name": "Consulting Service",
+            "gmv": "35994.00"
+          }
+        ],
+        "report": "本月GMV最高的商品类别是“Consulting Service”（咨询服务），贡献GMV达35,994.00元，显著领先其他类别，反映出当前咨询类服务在市场中的强劲需求和高转化能力。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 355,
+          "execution_time_ms": 1613
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 6
+      },
+      {
+        "task_id": "task_1a2734e57d3b",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for monthly_top_gmv_category_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "monthly_top_gmv_category",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "orders",
+            "products"
+          ],
+          "time_range": "this_month",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT p.category_name, SUM(o.amount) AS gmv FROM orders o JOIN products p ON o.product_id = p.id WHERE YEAR(o.paid_at) = YEAR(CURDATE()) AND MONTH(o.paid_at) = MONTH(CURDATE()) GROUP BY p.category_name ORDER BY gmv DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "category_name": "Consulting Service",
+            "gmv": "35994.00"
+          }
+        ],
+        "report": "本月GMV最高的商品类别是“Consulting Service”（咨询服务），贡献GMV达35,994.00元，显著领先其他类别，反映出当前客户对专业服务类产品的高需求和强付费意愿。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 355,
+          "execution_time_ms": 1471
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 7
+      },
+      {
+        "task_id": "task_77c1d93633a9",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for monthly_top_gmv_category_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "monthly_top_gmv_category",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "orders",
+            "products"
+          ],
+          "time_range": "this_month",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT p.category_name, SUM(o.amount) AS gmv FROM orders o JOIN products p ON o.product_id = p.id WHERE YEAR(o.paid_at) = YEAR(CURDATE()) AND MONTH(o.paid_at) = MONTH(CURDATE()) GROUP BY p.category_name ORDER BY gmv DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "category_name": "Consulting Service",
+            "gmv": "35994.00"
+          }
+        ],
+        "report": "本月GMV最高的商品类别是“Consulting Service”（咨询服务），贡献GMV达35,994.00元，显著领先其他类别，反映出当前客户对专业服务类产品的高需求和强付费意愿。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 355,
+          "execution_time_ms": 1432
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 8
+      },
+      {
+        "task_id": "task_b39b2eca8f48",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for monthly_top_gmv_category_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "monthly_top_gmv_category",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "orders",
+            "products"
+          ],
+          "time_range": "this_month",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT p.category_name, SUM(o.amount) AS gmv FROM orders o JOIN products p ON o.product_id = p.id WHERE YEAR(o.paid_at) = YEAR(CURDATE()) AND MONTH(o.paid_at) = MONTH(CURDATE()) GROUP BY p.category_name ORDER BY gmv DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "category_name": "Consulting Service",
+            "gmv": "35994.00"
+          }
+        ],
+        "report": "本月GMV最高的商品类别是“Consulting Service”（咨询服务），贡献GMV达35,994.00元，显著领先其他类别，反映出当前咨询类服务在销售端具有强劲需求和较高的客户付费意愿。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 357,
+          "execution_time_ms": 1617
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 9
+      },
+      {
+        "task_id": "task_7747aa0645c8",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. Skill template suggestion stored through AuditSkill MCP for monthly_top_gmv_category_template. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "monthly_top_gmv_category",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "orders",
+            "products"
+          ],
+          "time_range": "this_month",
+          "query_type": "aggregate",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT p.category_name, SUM(o.amount) AS gmv FROM orders o JOIN products p ON o.product_id = p.id WHERE YEAR(o.paid_at) = YEAR(CURDATE()) AND MONTH(o.paid_at) = MONTH(CURDATE()) GROUP BY p.category_name ORDER BY gmv DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "category_name": "Consulting Service",
+            "gmv": "35994.00"
+          }
+        ],
+        "report": "本月GMV最高的商品类别是“Consulting Service”（咨询服务），贡献GMV达35,994.00元，显著领先其他类别，反映出当前咨询服务在销售端具有强劲的市场表现和客户付费意愿。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 7,
+          "estimated_tokens": 356,
+          "execution_time_ms": 1752
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 10
+      },
+      {
+        "task_id": "task_3c31dfee77ca",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "top_priced_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "all_time",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name, category_name, price FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service",
+            "category_name": "Consulting Service",
+            "price": "6999.00"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”（渠道诊断服务），属于咨询服务类别，单价为6999.00元。该产品显著高于其他产品，可能反映其高附加值、定制化程度或专业服务深度，建议结合销售量与客户反馈进一步评估其市场定位与盈利贡献。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 6,
+          "estimated_tokens": 334,
+          "execution_time_ms": 2025
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 1
+      },
+      {
+        "task_id": "task_712caaca7e60",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "top_priced_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "all_time",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name, category_name, price FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service",
+            "category_name": "Consulting Service",
+            "price": "6999.00"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”（渠道诊断服务），属于咨询服务类别，单价为6999.00元。该产品显著高于其他产品，可能反映其高附加值、定制化程度或专业服务深度，建议结合销售量与客户反馈进一步评估其市场定位与盈利贡献。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 6,
+          "estimated_tokens": 334,
+          "execution_time_ms": 1798
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 2
+      },
+      {
+        "task_id": "task_8b580f5ad2cc",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "top_priced_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "all_time",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name, category_name, price FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service",
+            "category_name": "Consulting Service",
+            "price": "6999.00"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”（渠道诊断服务），属于咨询类服务，单价为6999.00元。该产品显著高于其他产品，反映出公司在高价值专业咨询服务领域的定价能力与市场定位。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 6,
+          "estimated_tokens": 318,
+          "execution_time_ms": 1448
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 3
+      },
+      {
+        "task_id": "task_8e94275be3e4",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "top_priced_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "all_time",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name, category_name, price FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service",
+            "category_name": "Consulting Service",
+            "price": "6999.00"
+          }
+        ],
+        "report": "目前最贵的产品是“Channel Diagnostic Service”（渠道诊断服务），属于咨询服务类别，单价为6999.00元。该产品显著高于其他产品，可能反映其高附加值、定制化程度或专业服务深度，建议结合销售转化率与客户反馈进一步评估其市场定位与盈利贡献。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 6,
+          "estimated_tokens": 336,
+          "execution_time_ms": 1888
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 4
+      },
+      {
+        "task_id": "task_4c2e4c9de45a",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "top_priced_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "all_time",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name, category_name, price FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service",
+            "category_name": "Consulting Service",
+            "price": "6999.00"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”（渠道诊断服务），属于咨询服务类别，单价为6999.00元。该产品显著高于其他产品，可能反映其高专业门槛、定制化程度或战略价值，建议结合销售转化率与客户反馈进一步评估其市场定位与盈利贡献。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 6,
+          "estimated_tokens": 335,
+          "execution_time_ms": 1928
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 5
+      },
+      {
+        "task_id": "task_11070cdae174",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "top_priced_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "all_time",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name, category_name, price FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service",
+            "category_name": "Consulting Service",
+            "price": "6999.00"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”，属于“Consulting Service”（咨询服务）类别，单价为6999.00元。该产品显著高于其他产品，反映出公司在高端咨询服务领域提供高价值解决方案的定位。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 6,
+          "estimated_tokens": 318,
+          "execution_time_ms": 1464
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 6
+      },
+      {
+        "task_id": "task_77eff145b3fa",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "top_priced_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "all_time",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name, category_name, price FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service",
+            "category_name": "Consulting Service",
+            "price": "6999.00"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”（渠道诊断服务），属于咨询类服务，单价为6999.00元。该产品显著高于其他产品，反映出公司在高价值专业咨询服务领域的定价能力与市场定位。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 6,
+          "estimated_tokens": 318,
+          "execution_time_ms": 1509
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 7
+      },
+      {
+        "task_id": "task_c37e300db21e",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "top_priced_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "all_time",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name, category_name, price FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service",
+            "category_name": "Consulting Service",
+            "price": "6999.00"
+          }
+        ],
+        "report": "当前最贵的产品是“Channel Diagnostic Service”（渠道诊断服务），属于咨询服务类别，单价为6999.00元。该产品显著高于其他产品，可能反映其高附加值、定制化程度或专业服务深度，建议结合销售量与毛利率进一步评估其业务贡献与市场定位。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 6,
+          "estimated_tokens": 334,
+          "execution_time_ms": 1826
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 8
+      },
+      {
+        "task_id": "task_9c85bf2fe9c8",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "top_priced_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "all_time",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name, category_name, price FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service",
+            "category_name": "Consulting Service",
+            "price": "6999.00"
+          }
+        ],
+        "report": "当前最贵的产品是“Channel Diagnostic Service”（渠道诊断服务），属于咨询类服务，单价为6999.00元。该产品显著高于其他产品，反映出公司在高价值专业咨询服务领域的定价能力与市场定位。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 6,
+          "estimated_tokens": 319,
+          "execution_time_ms": 1477
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 9
+      },
+      {
+        "task_id": "task_006cc2aadefe",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Known query pattern matched. Rule-based planner was locked in for stability."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "top_priced_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "all_time",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name, category_name, price FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service",
+            "category_name": "Consulting Service",
+            "price": "6999.00"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”（渠道诊断服务），属于咨询服务类别，单价为6999.00元。该产品显著高于其他产品价格水平，可能反映其高附加值、定制化程度或专业服务深度，建议结合销售量与毛利率进一步评估其业务贡献与市场定位。",
+        "cost": {
+          "llm_calls": 1,
+          "tool_calls": 6,
+          "estimated_tokens": 335,
+          "execution_time_ms": 1895
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "auto",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 10
+      }
+    ],
+    "disabled": [
+      {
+        "task_id": "task_1c611a7757ac",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "count_new_users_by_channel_last_week",
+          "metrics": [
+            "new_user_count"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 351,
+          "execution_time_ms": 3416
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 1
+      },
+      {
+        "task_id": "task_c9af3f231c2d",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "count_new_users_by_channel_last_week",
+          "metrics": [
+            "new_user_count"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 351,
+          "execution_time_ms": 2990
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 2
+      },
+      {
+        "task_id": "task_1b1e8ef7835f",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "count_new_users_by_channel",
+          "metrics": [
+            "new_user_count"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 347,
+          "execution_time_ms": 3030
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 3
+      },
+      {
+        "task_id": "task_bf1bbf017251",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "count_new_users_by_channel_last_week",
+          "metrics": [
+            "new_user_count"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 351,
+          "execution_time_ms": 3135
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 4
+      },
+      {
+        "task_id": "task_49cf61b0ca06",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "count_new_users_by_channel_last_week",
+          "metrics": [
+            "new_user_count"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 351,
+          "execution_time_ms": 2877
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 5
+      },
+      {
+        "task_id": "task_198ff44a5164",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "count_new_users_by_channel_last_week",
+          "metrics": [
+            "new_user_count"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 351,
+          "execution_time_ms": 3235
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 6
+      },
+      {
+        "task_id": "task_7a9569055998",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "count_new_users_by_channel_last_week",
+          "metrics": [
+            "new_user_count"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 351,
+          "execution_time_ms": 3327
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 7
+      },
+      {
+        "task_id": "task_9f210c285d4c",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "count_new_users_by_channel_last_week",
+          "metrics": [
+            "new_user_count"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 351,
+          "execution_time_ms": 3061
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 8
+      },
+      {
+        "task_id": "task_78e04fe130c7",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "count_new_users_by_channel_last_week",
+          "metrics": [
+            "new_user_count"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 351,
+          "execution_time_ms": 2923
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 9
+      },
+      {
+        "task_id": "task_de5f6a170a65",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "count_new_users_by_channel_last_week",
+          "metrics": [
+            "new_user_count"
+          ],
+          "tables": [
+            "users",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 351,
+          "execution_time_ms": 2837
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1064, \"You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'GROUP BY c.channel_name' at line 1\")\n[SQL: SELECT c.channel_name, COUNT(u.id) AS new_user_count FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "上周每个渠道新增用户数是多少？",
+        "run_index": 10
+      },
+      {
+        "task_id": "task_9bcf48523a31",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Schema lookup failed and fallback schema was used: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.user_events' doesn't exist\")\n[SQL: SHOW COLUMNS FROM user_events]\n(Background on this error at: https://sqlalche.me/e/20/f405) SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-0CD24FE7."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "calculate_channel_paid_conversion_rate",
+          "metrics": [
+            "paid_conversion_rate"
+          ],
+          "tables": [
+            "user_events",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(DISTINCT CASE WHEN u.is_paid = 1 THEN u.id END) * 100.0 / COUNT(DISTINCT u.id) AS paid_conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 5,
+          "estimated_tokens": 419,
+          "execution_time_ms": 4148
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-0CD24FE7",
+        "template_mode": "disabled",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 1
+      },
+      {
+        "task_id": "task_026ab2ea2cf2",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Schema lookup failed and fallback schema was used: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.user_events' doesn't exist\")\n[SQL: SHOW COLUMNS FROM user_events]\n(Background on this error at: https://sqlalche.me/e/20/f405) SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-A3CDC000."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "calculate_channel_paid_conversion_rate",
+          "metrics": [
+            "paid_conversion_rate"
+          ],
+          "tables": [
+            "user_events",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(DISTINCT CASE WHEN u.is_paid = 1 THEN u.id END) * 100.0 / COUNT(DISTINCT u.id) AS paid_conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 5,
+          "estimated_tokens": 419,
+          "execution_time_ms": 4026
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-A3CDC000",
+        "template_mode": "disabled",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 2
+      },
+      {
+        "task_id": "task_813ab6f20bee",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Schema lookup failed and fallback schema was used: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.user_events' doesn't exist\")\n[SQL: SHOW COLUMNS FROM user_events]\n(Background on this error at: https://sqlalche.me/e/20/f405) SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-408E926C."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "calculate_channel_paid_conversion_rate",
+          "metrics": [
+            "paid_conversion_rate"
+          ],
+          "tables": [
+            "user_events",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(DISTINCT CASE WHEN u.is_paid = 1 THEN u.id END) * 100.0 / COUNT(DISTINCT u.id) AS paid_conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 5,
+          "estimated_tokens": 419,
+          "execution_time_ms": 3849
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-408E926C",
+        "template_mode": "disabled",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 3
+      },
+      {
+        "task_id": "task_6e052db8b14b",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Schema lookup failed and fallback schema was used: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.user_events' doesn't exist\")\n[SQL: SHOW COLUMNS FROM user_events]\n(Background on this error at: https://sqlalche.me/e/20/f405) SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-A520DC09."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "calculate_channel_paid_conversion_rate",
+          "metrics": [
+            "paid_conversion_rate"
+          ],
+          "tables": [
+            "user_events",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(DISTINCT CASE WHEN u.is_paid = 1 THEN u.id END) * 100.0 / COUNT(DISTINCT u.id) AS paid_conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 5,
+          "estimated_tokens": 419,
+          "execution_time_ms": 3633
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-A520DC09",
+        "template_mode": "disabled",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 4
+      },
+      {
+        "task_id": "task_a8b9e7fdae87",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Schema lookup failed and fallback schema was used: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.user_events' doesn't exist\")\n[SQL: SHOW COLUMNS FROM user_events]\n(Background on this error at: https://sqlalche.me/e/20/f405) SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-6FCDB4F4."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "calculate_channel_paid_conversion_rate",
+          "metrics": [
+            "paid_conversion_rate"
+          ],
+          "tables": [
+            "user_events",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(CASE WHEN u.is_paid = 1 THEN 1 END) * 100.0 / COUNT(*) AS paid_conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 5,
+          "estimated_tokens": 412,
+          "execution_time_ms": 3409
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-6FCDB4F4",
+        "template_mode": "disabled",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 5
+      },
+      {
+        "task_id": "task_adcba3cd6160",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Schema lookup failed and fallback schema was used: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.user_events' doesn't exist\")\n[SQL: SHOW COLUMNS FROM user_events]\n(Background on this error at: https://sqlalche.me/e/20/f405) SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-7ECDE5DE."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "calculate_channel_paid_conversion_rate",
+          "metrics": [
+            "paid_conversion_rate"
+          ],
+          "tables": [
+            "user_events",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(DISTINCT CASE WHEN u.is_paid = 1 THEN u.id END) * 100.0 / COUNT(DISTINCT u.id) AS paid_conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 5,
+          "estimated_tokens": 419,
+          "execution_time_ms": 3512
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-7ECDE5DE",
+        "template_mode": "disabled",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 6
+      },
+      {
+        "task_id": "task_7296bca8cd91",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Schema lookup failed and fallback schema was used: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.user_events' doesn't exist\")\n[SQL: SHOW COLUMNS FROM user_events]\n(Background on this error at: https://sqlalche.me/e/20/f405) SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-B0E7D55F."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "calculate_channel_paid_conversion_rate",
+          "metrics": [
+            "paid_conversion_rate"
+          ],
+          "tables": [
+            "user_events",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(DISTINCT CASE WHEN u.is_paid = 1 THEN u.id END) * 100.0 / COUNT(DISTINCT u.id) AS paid_conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 5,
+          "estimated_tokens": 419,
+          "execution_time_ms": 3521
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-B0E7D55F",
+        "template_mode": "disabled",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 7
+      },
+      {
+        "task_id": "task_ed2db6e4bb9a",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Schema lookup failed and fallback schema was used: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.user_events' doesn't exist\")\n[SQL: SHOW COLUMNS FROM user_events]\n(Background on this error at: https://sqlalche.me/e/20/f405) SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-B52815E9."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "calculate_channel_paid_conversion_rate",
+          "metrics": [
+            "paid_conversion_rate"
+          ],
+          "tables": [
+            "user_events",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(CASE WHEN u.is_paid = 1 THEN 1 END) * 100.0 / COUNT(*) AS paid_conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 5,
+          "estimated_tokens": 412,
+          "execution_time_ms": 3474
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-B52815E9",
+        "template_mode": "disabled",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 8
+      },
+      {
+        "task_id": "task_4201e3d8810c",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Schema lookup failed and fallback schema was used: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.user_events' doesn't exist\")\n[SQL: SHOW COLUMNS FROM user_events]\n(Background on this error at: https://sqlalche.me/e/20/f405) SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-E099FDD3."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "calculate_channel_paid_conversion_rate",
+          "metrics": [
+            "paid_conversion_rate"
+          ],
+          "tables": [
+            "user_events",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(DISTINCT CASE WHEN u.is_paid = 1 THEN u.id END) * 100.0 / COUNT(DISTINCT u.id) AS paid_conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 5,
+          "estimated_tokens": 419,
+          "execution_time_ms": 3742
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-E099FDD3",
+        "template_mode": "disabled",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 9
+      },
+      {
+        "task_id": "task_88c8724bfd13",
+        "status": "pending_approval",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Schema lookup failed and fallback schema was used: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.user_events' doesn't exist\")\n[SQL: SHOW COLUMNS FROM user_events]\n(Background on this error at: https://sqlalche.me/e/20/f405) SQL requires approval and was written to pending_approvals through AuditSkill MCP as APR-0B2F1A04."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "calculate_channel_paid_conversion_rate",
+          "metrics": [
+            "paid_conversion_rate"
+          ],
+          "tables": [
+            "user_events",
+            "channels"
+          ],
+          "time_range": "last_week",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.channel_name, COUNT(DISTINCT CASE WHEN u.is_paid = 1 THEN u.id END) * 100.0 / COUNT(DISTINCT u.id) AS paid_conversion_rate FROM users u JOIN channels c ON u.channel_id = c.id WHERE u.created_at >= CURRENT_DATE - INTERVAL '7 days' GROUP BY c.channel_name LIMIT 100",
+        "risk_level": "medium",
+        "need_approval": true,
+        "result": [],
+        "report": "SQL 草稿已通过基础安全检查，但在执行前仍需要管理员审批。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 5,
+          "estimated_tokens": 419,
+          "execution_time_ms": 3528
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": "APR-0B2F1A04",
+        "template_mode": "disabled",
+        "message": "This query requires admin approval.",
+        "question": "上周每个渠道付费转化率是多少？",
+        "run_index": 10
+      },
+      {
+        "task_id": "task_99e5a6cb8af4",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_top_category_by_gmv",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "sales",
+            "products",
+            "categories"
+          ],
+          "time_range": "this_month",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 408,
+          "execution_time_ms": 3455
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 1
+      },
+      {
+        "task_id": "task_167f066aa4c5",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT p.category_name FROM sales s JOIN products p ON s.product_id = p.id WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY p.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_top_category_by_gmv",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "sales",
+            "products",
+            "categories"
+          ],
+          "time_range": "this_month",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT p.category_name FROM sales s JOIN products p ON s.product_id = p.id WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY p.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 397,
+          "execution_time_ms": 3422
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT p.category_name FROM sales s JOIN products p ON s.product_id = p.id WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY p.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT p.category_name FROM sales s JOIN products p ON s.product_id = p.id WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY p.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 2
+      },
+      {
+        "task_id": "task_5c154449efaf",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_top_category_by_gmv",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "sales",
+            "products",
+            "categories"
+          ],
+          "time_range": "this_month",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 408,
+          "execution_time_ms": 3374
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 3
+      },
+      {
+        "task_id": "task_aef534db2d52",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT p.category_name FROM sales s JOIN products p ON s.product_id = p.id WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY p.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_top_category_by_gmv",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "sales",
+            "products"
+          ],
+          "time_range": "this_month",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT p.category_name FROM sales s JOIN products p ON s.product_id = p.id WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY p.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 391,
+          "execution_time_ms": 3151
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT p.category_name FROM sales s JOIN products p ON s.product_id = p.id WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY p.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT p.category_name FROM sales s JOIN products p ON s.product_id = p.id WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY p.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 4
+      },
+      {
+        "task_id": "task_9c746e92f7c0",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_top_category_by_gmv",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "sales",
+            "products",
+            "categories"
+          ],
+          "time_range": "this_month",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 408,
+          "execution_time_ms": 3257
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 5
+      },
+      {
+        "task_id": "task_5116ff556582",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_top_category_by_gmv",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "sales",
+            "products",
+            "categories"
+          ],
+          "time_range": "this_month",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 408,
+          "execution_time_ms": 3326
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 6
+      },
+      {
+        "task_id": "task_2fd67465a428",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_top_category_by_gmv",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "sales",
+            "products",
+            "categories"
+          ],
+          "time_range": "this_month",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 408,
+          "execution_time_ms": 3275
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 7
+      },
+      {
+        "task_id": "task_9e2f349af1b6",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_top_category_by_gmv",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "sales",
+            "products",
+            "categories"
+          ],
+          "time_range": "this_month",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 408,
+          "execution_time_ms": 3264
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 8
+      },
+      {
+        "task_id": "task_3c48a098ff0d",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_top_category_by_gmv",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "sales",
+            "products",
+            "categories"
+          ],
+          "time_range": "this_month",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 408,
+          "execution_time_ms": 3156
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 9
+      },
+      {
+        "task_id": "task_c7aa6015ca74",
+        "status": "failed",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "failed",
+            "message": "SQL execution failed: (pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)"
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_top_category_by_gmv",
+          "metrics": [
+            "gmv"
+          ],
+          "tables": [
+            "sales",
+            "products",
+            "categories"
+          ],
+          "time_range": "this_month",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [],
+        "report": "本次工作流未能完成请求，请检查错误信息后重试。",
+        "cost": {
+          "llm_calls": 2,
+          "tool_calls": 4,
+          "estimated_tokens": 408,
+          "execution_time_ms": 3633
+        },
+        "mcp_status": {
+          "database_mcp": "fallback",
+          "audit_skill_mcp": "used"
+        },
+        "error": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": "(pymysql.err.ProgrammingError) (1146, \"Table 'safesql_agent.sales' doesn't exist\")\n[SQL: SELECT c.category_name FROM sales s JOIN products p ON s.product_id = p.id JOIN categories c ON p.category_name = c.category_name WHERE s.created_at >= DATE_TRUNC('month', CURRENT_DATE) GROUP BY c.category_name ORDER BY SUM(s.gmv) DESC LIMIT 1]\n(Background on this error at: https://sqlalche.me/e/20/f405)",
+        "question": "本月GMV最高的商品类别是什么？",
+        "run_index": 10
+      },
+      {
+        "task_id": "task_1dbbef234c65",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_most_expensive_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "custom",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”，其价格在所有产品中位居第一，反映出该服务可能具备高技术含量或定制化特性，建议进一步分析其成本结构、客户定位及利润率，以评估定价策略的合理性与市场竞争力。",
+        "cost": {
+          "llm_calls": 3,
+          "tool_calls": 6,
+          "estimated_tokens": 545,
+          "execution_time_ms": 4004
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 1
+      },
+      {
+        "task_id": "task_1299f4e1b02d",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_most_expensive_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "custom",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”，其价格在所有产品中位居第一，反映出该服务可能具备高技术含量、定制化程度高或资源投入较大等业务特征，建议进一步分析其成本结构、客户定位及利润率，以评估定价策略的合理性与市场竞争力。",
+        "cost": {
+          "llm_calls": 3,
+          "tool_calls": 6,
+          "estimated_tokens": 553,
+          "execution_time_ms": 5013
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 2
+      },
+      {
+        "task_id": "task_7cd1a2fc050d",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_most_expensive_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "custom",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”，其价格在所有产品中位居第一，反映出该服务可能具备高技术含量或定制化属性，建议进一步分析其成本结构、客户定位及利润率，以评估定价策略的合理性与市场竞争力。",
+        "cost": {
+          "llm_calls": 3,
+          "tool_calls": 6,
+          "estimated_tokens": 545,
+          "execution_time_ms": 3655
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 3
+      },
+      {
+        "task_id": "task_fb543d2d1424",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_most_expensive_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "custom",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”，其价格在所有产品中位居第一，反映出该服务可能具备高技术含量或定制化属性，建议进一步分析其成本结构、客户定位及利润率，以评估定价策略的合理性与市场竞争力。",
+        "cost": {
+          "llm_calls": 3,
+          "tool_calls": 6,
+          "estimated_tokens": 545,
+          "execution_time_ms": 3552
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 4
+      },
+      {
+        "task_id": "task_9f4da9591926",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_most_expensive_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "custom",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”，其价格在所有产品中位居第一，反映出该服务在产品组合中定位高端，可能具备较高的技术含量或定制化程度，建议结合毛利率与客户采购频次进一步评估其盈利贡献与市场策略适配性。",
+        "cost": {
+          "llm_calls": 3,
+          "tool_calls": 6,
+          "estimated_tokens": 550,
+          "execution_time_ms": 3666
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 5
+      },
+      {
+        "task_id": "task_b8b246592a29",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_most_expensive_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "custom",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”，其价格在所有产品中位居第一，反映出该服务在当前产品体系中具有最高的定价水平，可能与其技术复杂度、专业性或附加价值密切相关，建议结合毛利率与客户反馈进一步评估其市场定位与盈利贡献。",
+        "cost": {
+          "llm_calls": 3,
+          "tool_calls": 6,
+          "estimated_tokens": 551,
+          "execution_time_ms": 3595
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 6
+      },
+      {
+        "task_id": "task_37512dee57f6",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_most_expensive_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "custom",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”，其价格在所有产品中位居第一，反映出该服务可能具备高技术含量、定制化程度高或资源投入较大等业务特征，建议进一步分析其成本结构、客户定位及利润率，以评估定价策略的合理性与市场竞争力。",
+        "cost": {
+          "llm_calls": 3,
+          "tool_calls": 6,
+          "estimated_tokens": 553,
+          "execution_time_ms": 3591
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 7
+      },
+      {
+        "task_id": "task_38fe5af0dd8f",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_most_expensive_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "custom",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”，其价格在所有产品中位居第一，反映出该服务可能具备高技术含量或定制化特性，建议结合毛利率与客户采购频次进一步评估其盈利贡献与市场定位。",
+        "cost": {
+          "llm_calls": 3,
+          "tool_calls": 6,
+          "estimated_tokens": 540,
+          "execution_time_ms": 3679
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 8
+      },
+      {
+        "task_id": "task_8eb19c92575f",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_most_expensive_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "custom",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”，其价格在所有产品中位居第一，反映出该服务可能具备高技术含量、定制化程度高或资源投入较大等业务特征，建议进一步分析其成本结构、客户定位及利润率，以评估定价策略的合理性与市场竞争力。",
+        "cost": {
+          "llm_calls": 3,
+          "tool_calls": 6,
+          "estimated_tokens": 553,
+          "execution_time_ms": 3690
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 9
+      },
+      {
+        "task_id": "task_014b097aa257",
+        "status": "success",
+        "agent_trace": [
+          {
+            "agent": "Query Planner Agent",
+            "status": "success",
+            "message": "Structured plan generated with LLM and sanitized."
+          },
+          {
+            "agent": "SQL Safety Executor Agent",
+            "status": "success",
+            "message": "Loaded schema snapshot from Database MCP. Low-risk SQL executed successfully through Database MCP."
+          },
+          {
+            "agent": "Report & Skill Memory Agent",
+            "status": "success",
+            "message": "Report generated. No skill template suggestion was stored. Audit and task records written through AuditSkill MCP."
+          }
+        ],
+        "plan": {
+          "intent": "find_most_expensive_product",
+          "metrics": [
+            "price"
+          ],
+          "tables": [
+            "products"
+          ],
+          "time_range": "custom",
+          "query_type": "detail",
+          "use_skill": "safe_text_to_sql"
+        },
+        "sql": "SELECT product_name FROM products ORDER BY price DESC LIMIT 1",
+        "risk_level": "low",
+        "need_approval": false,
+        "result": [
+          {
+            "product_name": "Channel Diagnostic Service"
+          }
+        ],
+        "report": "最贵的产品是“Channel Diagnostic Service”，其价格在所有产品中位居第一，反映出该服务可能具备高技术含量、定制化程度高或资源投入较大等业务特征，建议进一步分析其成本结构、客户定位及利润率，以评估定价策略的合理性与市场竞争力。",
+        "cost": {
+          "llm_calls": 3,
+          "tool_calls": 6,
+          "estimated_tokens": 553,
+          "execution_time_ms": 3802
+        },
+        "mcp_status": {
+          "database_mcp": "used",
+          "audit_skill_mcp": "used"
+        },
+        "error": null,
+        "approval_request_no": null,
+        "template_mode": "disabled",
+        "message": null,
+        "question": "最贵的产品是什么？",
+        "run_index": 10
+      }
+    ]
+  },
+  "summary": {
+    "auto": {
+      "total_runs": 40,
+      "success_runs": 30,
+      "success_rate": 0.75,
+      "avg_execution_time_ms": 2182.1,
+      "p95_execution_time_ms": 2335.0,
+      "avg_estimated_tokens": 325.27,
+      "avg_llm_calls": 1.0,
+      "avg_tool_calls": 6.67
+    },
+    "disabled": {
+      "total_runs": 40,
+      "success_runs": 10,
+      "success_rate": 0.25,
+      "avg_execution_time_ms": 3824.7,
+      "p95_execution_time_ms": 5013.0,
+      "avg_estimated_tokens": 548.8,
+      "avg_llm_calls": 3.0,
+      "avg_tool_calls": 6.0
+    },
+    "comparison": {
+      "avg_execution_time_ms_delta_pct": -42.95,
+      "p95_execution_time_ms_delta_pct": -53.42,
+      "avg_estimated_tokens_delta_pct": -40.73,
+      "avg_llm_calls_delta_pct": -66.67,
+      "avg_tool_calls_delta_pct": 11.17
+    }
+  }
+}

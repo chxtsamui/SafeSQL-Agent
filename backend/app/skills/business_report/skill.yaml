@@ -1,0 +1,11 @@
+name: business_report
+display_name: Business Report Skill
+description: Generate a business-friendly report from SQL results and query context.
+input:
+  - question
+  - sql
+  - plan
+  - query_result
+output:
+  - report
+  - summary

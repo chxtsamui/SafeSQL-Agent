@@ -1,0 +1,13 @@
+fastapi
+uvicorn[standard]
+python-dotenv
+pydantic
+pydantic-settings
+python-jose[cryptography]
+passlib[bcrypt]
+pymysql
+sqlalchemy
+langchain
+langchain-openai
+langgraph
+openai

@@ -1,0 +1,11 @@
+name: safe_text_to_sql
+display_name: Safe Text-to-SQL Skill
+description: Generate a read-only SQL draft for approved business analysis use cases.
+input:
+  - question
+  - plan
+  - schema
+  - current_user
+output:
+  - sql
+  - message

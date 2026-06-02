@@ -1,0 +1,33 @@
+body {
+  margin: 0;
+  background: #f5f7fa;
+  color: #1f1f1f;
+  font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+.page-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sql-block {
+  margin: 0;
+  padding: 12px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #f8fafc;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.result-json {
+  max-height: 320px;
+  overflow: auto;
+  margin: 0;
+}
